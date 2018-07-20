@@ -1,4 +1,5 @@
-:note-caption: :grey_exclamation:
+:tip-caption: :bulb:
+:important-caption: :grey_exclamation:
 :toc: 
 :toclevels: 2
 
