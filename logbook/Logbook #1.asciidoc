@@ -1,6 +1,3 @@
-= Logbook #1
-
-
 == npm (and node.js)
 Initially, I was trying to get some basic understanding for _node.js_ and _npm_.
 Starting at link:https://safaribooksonline.com[safaribooksonline.com] searching for `node.js`, I discovered a course from _June 2018_ on _node.js_, link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720["`Node.js in Motion`"], by a surprisingly _funny_ author, _PJ Evans_.
