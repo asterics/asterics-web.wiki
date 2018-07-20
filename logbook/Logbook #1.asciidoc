@@ -2,6 +2,7 @@
 :important-caption: :exclamation:
 :toc: 
 :toclevels: 2
+:imagesdir: logbook
 
 == npm (and node.js)
 Initially, I was trying to get some basic understanding for _node.js_ and _npm_.
@@ -382,16 +383,16 @@ _Vue_ allows to separate the web page in several components and routing between 
 
 The current application is composed of a `Navigation`, `Sidebar`, a `MainContent` section, together with a _VueRouter_ attached, allowing to route between different content, displayed in the `MainContent` section.
 
-<<image1>>
+image::images/logbook1/image1.png[width=60%,align=center]
 
 The provides already basic functionality and some basic examples are implemented allowing to route between different pages (see `Getting Started`).
 
-<<image2>>
+image::images/logbook1/image2.png[width=60%,align=center]
 
 Currently, only the `Navigation` component contains any implementations.
 `Sidebar` and the `MainContent` together with _VueRotuer_ are only a mock for basic functionality.
 
-<<image3>>
+image::images/logbook1/image3.png[width=60%,align=center]
 
 It contains a `BNavbarToggle` - which is only visible on smaller screens, a `Brand.vue`, several `NavigationItem.vue` and one `Searchbar.vue`, that compose the components developed after the initial draft (cmp. link:https://github.com/asterics/asterics-web/commit/8dc616177e67c8171d0b2f603fffdfaaa072d1e2[8dc6161]. and link:https://github.com/asterics/asterics-web/commit/d010628db561b37905d1e1c9fafee7541d605491[d010628]).
 
@@ -400,9 +401,27 @@ The `Sidebar` and `MainContent` support different screens only to a low extend. 
 
 .Responsive Features
 * Navigation nevers breaks style (e.g. no line breaks)
+
++
+image::images/logbook1/image4.png[width=50%,align=left]
+
 * Searchbar (and text) adapts to different screen sizes
+
++
+image::images/logbook1/image5.png[width=50%,align=left]
+
 * Navigation Item and Searchbar collapse by small screens
+
++
+image::images/logbook1/image6.png[width=50%,align=left]
+
++
+image::images/logbook1/image7.png[width=50%,align=left]
+
 * Sidebar disapears on small screens
+
++
+image::images/logbook1/image8.png[width=50%,align=left]
 
 == Next Steps
 
