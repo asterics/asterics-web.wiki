@@ -1,0 +1,10 @@
+
+= Welcome
+
+Welcome to the asterics-web wiki!
+
+== Logbook
+
+This section is for documenting and sharing knowledge - informally.
+
+* link:logbook1[Logbook &num;1]

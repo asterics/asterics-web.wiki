@@ -1,0 +1,421 @@
+= Logbook &num;1
+
+
+== npm (and node.js)
+Initially, I was trying to get some basic understanding for _node.js_ and _npm_.
+Starting at link:https://safaribooksonline.com[safaribooksonline.com] searching for `node.js`, I discovered a course from _June 2018_ on _node.js_, link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720["`Node.js in Motion`"], by a surprisingly _funny_ author, _PJ Evans_.
+
+This course covers 
+
+* fundamentals on node.js and non-blocking execution
+* using packages from npm
+* asynchron functions, promises and how to avoid "`callback hell`"
+* popular and modern features for web development like `express` or templating with `pug`
+* database abstraction with `sequel` and `sequelize`
+* web sockets (!)
+
+used by web developers when working with npm and node.js.
+
+Most interesting and useful lessons:
+
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU1M3[Key Concepts of Node.js]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU1M6[Tools and Conventions]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU1M7[Debugging]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU2M8[Promises and Async:Await]
+* [[websockets, Web Sockets]]link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU3M7[Pug Who's a Good Boy, Then?]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU4M1[Key Concepts (databases)]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU4M5[Sequelize on the Command Line]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU6M1[The Real-time Web (web sockets)]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU6M2[Introducing Socket.IO (!)]
+* link:https://www.safaribooksonline.com/videos/node-js-in-motion/10000MNLV201720/10000MNLV201720-EvansU6M3[What's the Time, Mr. WebSocket?]
+
+== webpack
+
+The course on node.js and npm took more time than envisaged, nevertheless I wanted to know what wepback is and why one would need webpack especially when working with _Vue_.
+
+The documentation on _Bootstrap + Vue_ was mentioning webpack anyway a couple of times (see link:https://bootstrap-vue.js.org/docs/#webpack[here] and link:https://bootstrap-vue.js.org/docs/#vue-cli[here]) and before implementing _Bootstrap_ in AsTeRICS Web I needed to figure out what webpack and how to set it up (for a _Vue_ project).
+
+Before starting another course on _webpack_ taking several days, I started reading some blogs on the web (see link:https://www.safaribooksonline.com/learning-paths/learning-path-javascript/9781491995433/9781491975824-video300475[here]), discussing features and drawbacks of _webpack_ and the link:https://webpack.js.org/concepts/[official documentation]. 
+The documentation and posts were quite informative.
+_webpack_ turns out to be an ingenious way to deal with dependencies and importing different modules (javascript) and assests.
+_webpack_ has a configuration file in the root of a project, e.g. `webpack.config.js`:
+
+.webpack.config.js
+[source,js]
+----
+const path = require('path');
+
+module.exports = {
+  entry: './path/to/my/entry/file.js',
+  output: {
+    path: path.resolve(__dirname, 'dist'),
+    filename: 'app.bundle.js'
+  }
+};
+----
+
+=== Entry & Output
+
+_webpack_ basically needs an entry points (i.e. `{entry: ...}` for the application to create.
+It analyzes then all modules that are `require`&thinsp;d by the application, creates a dependency tree and bundles everything in one javascript (and cascading stylesheet), which constitutes the application.
+
+One has only to include the script in a web page, say `index.html`:
+
+.index.html
+[source,html]
+----
+<!doctype html>
+<html>
+  <head></head>
+  <body>
+    <script src=app.bundle.js"></script>
+  </body>
+</html>
+----
+
+=== Loaders
+
+Two further fundamental concepts are _loaders_ (i.e. modules) and _plugins_.
+
+.webpack.config.js
+[source,javascript]
+----
+const path = require('path');
+
+module.exports = {
+  output: {
+    filename: 'app.bundle.js'
+  },
+  module: {
+    rules: [
+      { test: /\.vue$/, use: 'vue-loader' }
+    ]
+  }
+};
+----
+
+_Loaders_ are executed during the bundle creation process.
+The `rule` property contains an array of objects composed of a `test`, which specifies what files are affected by a loader, and a `use` property which tells _webpack_ what loader to use.
+In the above case, `vue-loader` is called for every file ending with `*.vue`.
+The loader converts the _vue_ file to a _html_, _css_, _javascript_ and webpack bundles the final result, while keeping track of all dependencies.
+This way, one can chain several loaders, like a _sass_ loader, which converts every `sass` to proper `css` before bundling the application together.
+But be aware, the order is important!
+
+[IMPORTANT]
+=====
+There are several loaders that can be used in combination with _webpack_.
+However, one of the most important/valueable loaders is `babel-loader` which can be used to convert most recent ECMAScript releases, like ES2015.
+The loader converts the `*.js` files into code which is supported by both, newer and older browser.
+
+This way, one can use modern features provided by new _JavaScript_ releases while still supporting browsers that don't support those features (yet).
+
+Furthermore, it is possible, two create two versions, one with new features and one without.
+This way one get's optimal support for all browsers, allowing to be supported on all browsers and using most recent features and improvements on browsers supporting them.
+Code which checks browser versions and feature compatibility and select the version fitting best is created automatically.
+=====
+
+=== Plugins
+
+.webpack.config.js
+[source,javascript]
+----
+//installed via npm
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+//to access built-in plugins
+const webpack = require('webpack');
+
+module.exports = {
+  module: {
+    rules: [
+      { test: /\.vue$/, use: 'vue-loader' }
+    ]
+  },
+  plugins: [
+    new HtmlWebpackPlugin({template: './index.html'})
+  ]
+};
+----
+
+_Plugins_ extend webpack's functionality.
+This way, one can add arbitrary functionality to _webpack_, like in the example above.
+Using the specified plugin, webpack creates the necessary `index.html` mentioned earlier, which needs to import the created app, `app.bundle.js`, and imports the bundle automatically.
+
+== vue-cli
+
+After I finished reading the basic concept in the documentation and one or two basic _webpack_ workshops, I new how to add _webpack_ to a _Vue_ application, but I was not sure how it is intended by _Vue_ - how experienced developers use _Vue_ and _webpack_.
+
+.Links for further reading
+* link:https://webpack.js.org/guides/getting-started/[https://webpack.js.org/guides/getting-started/]
+* link:https://itnext.io/vuejs-and-webpack-4-from-scratch-part-1-94c9c28a534a[https://itnext.io/vuejs-and-webpack-4-from-scratch-part-1-94c9c28a534a]
+* link:https://itnext.io/vue-js-and-webpack-4-from-scratch-part-2-5038cc9deffb[https://itnext.io/vue-js-and-webpack-4-from-scratch-part-2-5038cc9deffb]
+* link:https://itnext.io/vue-js-and-webpack-4-from-scratch-part-3-3f68d2a3c127[https://itnext.io/vue-js-and-webpack-4-from-scratch-part-3-3f68d2a3c127]
+
+So I started at the beginning - (^^).
+Our _Vue_ application is created from one of severals "`ready-to-go`" _Bootstrap + Vue_ templates (using `vue-cli`).
+In the official documentation, they explain how to create such applications and what templates are provided.
+I've created both template projects, `bootstrap-vue/webpack` and `bootstrap-vue/webpack-simple` and started comparing those two, with the _AsTeRICS Web_ project (created from another template) we've started working so far.
+Initially, I got confused because the link:https://bootstrap-vue.js.org/docs/#vue-cli[documentation] was mentioning _webpack_ but the templates did not contained any hint to webpack or a configuration like `webpack.config.js` or possible contents.
+
+Further investigation hinted to `vue-cli`.
+The `package.json` is the point where the application is configured.
+It contains usually some _run_ targets which are used to create the application.
+Here we configure what has to be done when we type: `npm run build` for instance.
+
+.package.json
+[source,javascript]
+----
+{
+  "name": "my-vue-project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint",
+    "test:unit": "vue-cli-service test:unit"
+  },
+  "dependencies": {
+    "register-service-worker": "^1.0.0",
+    "vue": "^2.5.16",
+    "vue-router": "^3.0.1",
+    "vuex": "^3.0.1"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "^3.0.0-rc.5",
+    "@vue/cli-plugin-eslint": "^3.0.0-rc.5",
+    "@vue/cli-plugin-pwa": "^3.0.0-rc.5",
+    "@vue/cli-plugin-unit-jest": "^3.0.0-rc.5",
+    "@vue/cli-service": "^3.0.0-rc.5",
+    "@vue/eslint-config-prettier": "^3.0.0-rc.5",
+    "@vue/test-utils": "^1.0.0-beta.20",
+    "babel-core": "7.0.0-bridge.0",
+    "babel-jest": "^23.0.1",
+    "node-sass": "^4.9.0",
+    "sass-loader": "^7.0.1",
+    "vue-template-compiler": "^2.5.16"
+  }
+}
+----
+
+The example above show's the initial template used for _AsTeRICS Web_.
+It can be created after the installation of `vue-cli` using `npm install -g @vue/cli` using following command: `vue create my-project` or `vue create .` inside a folder.
+
+It shows that when `npm run serve` or `npm run build` are executed, `npm` executes `vue-cli-service`.
+To understand what's going on when the application is created, how to configure the process and where the heck `webpack` disappered, I started reading the link:https://cli.vuejs.org/guide/[documentation] of `vue-cli`.
+
+Another dependency, more to read. Yeah! :(
+
+Well, almost. :)
+
+Reading the docs of `vue-cli` I realized that `webpack` is already included in `vue-cli`.
+Great! :) But where is the configuration?
+Well, `vue-cli` uses a default configuration which does not need to be configured, if no specific configurations are necessary.
+It's completely encapsulated in `vue-cli`.
+
+The documentation (basics, development) are pretty brief and easily understandable.
+I recommend reading them, as they show what can be achieved when `vue-cli` is used, with almost no effort but great benefit.
+To sum it up, after I was done with study `vue-cli` and reading the docs, I was able to create some _run_ targets in `package.json`:
+
+.package.json
+[source,javascript]
+----
+{
+  "name": "asterics-web-vue",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "build:devel": "vue-cli-service build --mode development",
+    "build:modern": "vue-cli-service build --modern",
+    "build:open": "http-server dist -p 8080 -o",
+    "build:start": "http-server dist -p 8080",
+    "project": "vue ui",
+    "webpack:config": "vue-cli-service inspect",
+    "lint": "vue-cli-service lint",
+    "test:unit": "vue-cli-service test:unit"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^1.2.0",
+    "@fortawesome/free-brands-svg-icons": "^5.1.0",
+    "@fortawesome/free-regular-svg-icons": "^5.1.0",
+    "@fortawesome/free-solid-svg-icons": "^5.1.0",
+    "@fortawesome/vue-fontawesome": "^0.1.1",
+    "bootstrap": "^4.1.2",
+    "bootstrap-vue": "^2.0.0-rc.11",
+    "register-service-worker": "^1.0.0",
+    "vue": "^2.5.16",
+    "vue-router": "^3.0.1",
+    "vuex": "^3.0.1"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "^3.0.0-beta.15",
+    "@vue/cli-plugin-eslint": "^3.0.0-beta.15",
+    "@vue/cli-plugin-pwa": "^3.0.0-beta.15",
+    "@vue/cli-plugin-unit-jest": "^3.0.0-beta.15",
+    "@vue/cli-service": "^3.0.0-beta.15",
+    "@vue/eslint-config-prettier": "^3.0.0-rc.3",
+    "@vue/test-utils": "^1.0.0-beta.16",
+    "babel-core": "7.0.0-bridge.0",
+    "babel-jest": "^23.0.1",
+    "css-loader": "^1.0.0",
+    "http-server": "^0.11.1",
+    "node-sass": "^4.9.0",
+    "sass-loader": "^7.0.1",
+    "style-loader": "^0.21.0",
+    "vue-template-compiler": "^2.5.16"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not ie <= 8"
+  ]
+}
+----
+
+[TIP]
+=====
+link:browserlist[https://github.com/browserslist/browserslist] is one of the plugins available for _webpack_.
+With it, it is almost self-explanatory what is browser support/compatibility is required from _webpack_.
+The documentation shows more examples and explains the provided keyword, and how to target specific browser (version).
+=====
+
+Our application configuration contains several `run` targets which can be executed by following commands:
+
+* `npm run serve`: `vue-cli-service serve` +
+hosts project with `vue-cli-service server` (based on `webpack-dev-server`) which supports link:https://webpack.js.org/concepts/hot-module-replacement/[_Hot-Module-Replacement_] (HMR) out of the box.
+When a file is updated, only those changes are necessary to be reloded.
+There is no need to rebuild the complete application.
+Check the _Network_ tab at browser development tools (e.g. Chrome > Inspect: Network) to verify.
+
+* `npm run build`: `vue-cli-service build` +
+this command create the project and places everything necessary in the folder `dist/` - ready for deployment.
+Note that the build command needs to be executed each time files were changed.
+However, using the previous target, changes saved to disk, are compiled and updated immediately (with HMR support).
+
+* `npm run build:devel`: `vue-cli-service build --mode development` +
+_unfortunately_ or rather _fortunately_ (^^), webpack compresses everything together and "`uglifies`" the output.
+Luckily, we can stop _webpack_ from making the output unreadable to humans.
+This `run` target results in basically the same output as the previous one, execpt that the output can now be read by humans too (to verify the vue -> js -> js (supported by older browser)).
+
+* `npm run build:modern`: `vue-cli-service --modern` +
+If we want two outputs, one for modern browsers and one for older ones, we can request that with this target.
+It basically creates two versions, with automatically generated code, which loads the best version for every browser.
+
+* `npm run build:open`: `http-server dist -p 8080 -o` +
+To verify that everything is working as expected, it is necessary to actually host the created files.
+This target host the files from the `dist` directory, which is the output folder of `vue-cli-service` (or `webpack` internally  internally), exposed a http server at port `8080` and opens the browser automatically.
+
+* `npm run build:start`: `http-server dist/ -p 8080` +
+Same as before, but the browsers it not opened.
+This commands requires `http-server` to be installed.
+It is listed in the `devDepenedencies` anyway, but can be installed globally to be used in the terminal from any location with `npm install http-server -g` (see link:https://www.npmjs.com/package/http-server[here]).
+
+* `npm run project`: `vue ui` +
+`vue-cli` has a lot to offer, including a project explorer for _Vue_ project, helping to analyze dependencies for instance.
+
+* `npm run webpack:config`: `vue-cli-service inspect` +
+As mentioned earlier, _webpack_ is included in `vue-cli` but completely encapsulated.
+To reveal the _webpack_ conifguration in place, one can execute this `run` target or with the listed command.
+The result is the _webpack_ configuration printed to the terminal, ready for inspection.
+
++
+[TIP]
+=====
+One can adapt the configuration used for webpack by adding one property to a `vue.config.js` placed in the root directory.
+=====
+
+* `npm run lint`: `vue-cli-service lint` +
+lint project
+
+* `npm run test:unit`: `vue-cli-service test:unit` +
+perform unit test
+
+== Bootstrap + Vue
+
+After I was done with the above steps, the develepment tools with all features and drawbacks were understood and basic decisions could be made in terms of browser support, dependencies, deployment, etc.
+
+Bootstrap was now ready to be included and used in the project.
+First approach was to read most important parts of the link:https://bootstrap-vue.js.org/docs[documentation] create a navigation in an raw `html` and separate all components logically, for reuse, easier understanding and tighter and more localized coupling of scripts and cascading stylesheets by using _component_ architecture supported by _Vue_.
+The results are provided in commit link:https://github.com/asterics/asterics-web/commit/8dc616177e67c8171d0b2f603fffdfaaa072d1e2[8dc6161].
+
+It took a while to understand the difference between _Bootstrap + Vue_ and traditional usage of link:https://getbootstrap.com/[_Bootstrap_] without _Vue_, adding link:FontAwesome[https://github.com/FortAwesome/vue-fontawesome], separating the single _Vue_ template into several components, fixing issues with different screen sizes and adding main content, sidebar and to get everything working, `vue-router` to the application.
+The final result was published in commit link:https://github.com/asterics/asterics-web/commit/d010628db561b37905d1e1c9fafee7541d605491[d010628].
+
+== Features
+
+This section explains some of the decision, discusses the initial requirements and shows some of the features currently supported or included.
+
+* Easiliy (sic! - ^^) create dynamic web page +
+To be able to select development tools, we have to understand what a "`dynamic web page`" is, actually.
+_Vue_, which is the current development environment or framework respectively, supports the creation of so-called link:https://vuejs.org/v2/guide/reactivity.html[_reactive_] applications (sf. link:https://coderwall.com/p/3vthfw/why-reactive-application[here]), where the displayed web page changes when data changes.
+"`Dynamic`" animations are supported anyway by `html`, and with node, npm and _webpack_, other libraries - supporting "`dynamic`" components - are integrated easily, almost without no effort. `vue-cli` (and _webpack_) ensure browser compatibility, efficiency (e.g. file size) and deployment, while keeping track of all dependencies.
+
+* Easiliy integrate static content with different styles +
+It would be great if we could give some examples on the static content we want to provide.
+Styling and dynamic presentation of static content can theoretically be easily achieved by using cascading stylesheets.
+_Vue_ add animations and change style (or used classes) dynamically.
+Styling parameters can be centralized and encapsulated using sass, scss or any of the other supported style dialects and possibly by using `vuex` to store relevant parameters centrally (in one configuration file).
+The only brief read through the documentation of `vue-press`, reading link:https://vuepress.vuejs.org/guide/#how-it-works[How it Works] and link:https://vuepress.vuejs.org/guide/#why-not[Why Not ...?], it turns out that _VuePress_ is basically _Vue_, _Vue Router_ and _webpack_ which are basically already included in the current project.
+To understand _VuePress_ and to compare it with _Vue_ alone, further readings of the documentation are necessary.
+Additionally, it would help a lot, to specify this requirement more concretely, maybe by proving some examples of the desired output and describing the desired workflow.
+For instance, it is unclear what seems to be feasible in terms of complexity ("`easily`").
+
+* Easily interface REST APIs +
+REST (and <<websockets, Web Sockets>>) are "`easily`" integrated with the _Vue_ application (see link:https://vuejs.org/v2/cookbook/using-axios-to-consume-apis.html[here] for instance). Further clarification necessary.
+
+* Easily create accessible web page +
+Basic accessibility support is provided by Bootstrap which is included in the current _Vue_ application (e.g. keyboard navigation).
+ARIA tags can be used as usually.
+link:https://www.npmjs.com/search?q=keywords:accessibility[npm] provides several modules for accessible web pages, which can be included in the current setup.
+
+* Possibillity to integrate other webpage/web application +
+If the source code is provided, as it is with _WebACS_, it can be managed as an assets by _webpack_ and included in the application without any trouble.
+The current setup would also support a more modern and maintainable approach for a future (re-)development of _WebACS_ itself.
+
+* Have reusable components +
+_Vue_ allows to separate the web page in several components and routing between different content using the default _VueRouter_ and other if desired.
+
+=== AsTeRICS Web
+
+The current application is composed of a `Navigation`, `Sidebar`, a `MainContent` section, together with a _VueRouter_ attached, allowing to route between different content, displayed in the `MainContent` section.
+
+<<image1>>
+
+The provides already basic functionality and some basic examples are implemented allowing to route between different pages (see `Getting Started`).
+
+<<image2>>
+
+Currently, only the `Navigation` component contains any implementations.
+`Sidebar` and the `MainContent` together with _VueRotuer_ are only a mock for basic functionality.
+
+<<image3>>
+
+It contains a `BNavbarToggle` - which is only visible on smaller screens, a `Brand.vue`, several `NavigationItem.vue` and one `Searchbar.vue`, that compose the components developed after the initial draft (cmp. link:https://github.com/asterics/asterics-web/commit/8dc616177e67c8171d0b2f603fffdfaaa072d1e2[8dc6161]. and link:https://github.com/asterics/asterics-web/commit/d010628db561b37905d1e1c9fafee7541d605491[d010628]).
+
+The `Navigation` is already ready for different screen size.
+The `Sidebar` and `MainContent` support different screens only to a low extend. Further discussion and specification is necessary, but the implementation of hiding sidebars seems comperably easy, but numerous variations are possible (sf. link:https://codepen.io/JFarrow/pen/fFrpg[https://codepen.io/JFarrow/pen/fFrpg] and link:https://jsfiddle.net/T5vBR/114/[https://jsfiddle.net/T5vBR/114/]).
+
+.Responsive Features
+* Navigation nevers breaks style (e.g. no line breaks)
+* Searchbar (and text) adapts to different screen sizes
+* Navigation Item and Searchbar collapse by small screens
+* Sidebar disapears on small screens
+
+== Next Steps
+
+The next steps are to
+
+* approve current decisions
+* discuss and approve development tools and to
+* specify requirements more detailed were necessary
+
+Furthermore
+
+* include help section of _WebACS_
+* integrate `vuex` to centralize data, like navigation items
+* specify and implement sidebar
+* integrate _WebACS_
+* specify AsTeRICS workflow
+* integrate _Eclipse CHE_
+* implements epics?
