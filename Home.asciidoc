@@ -7,4 +7,4 @@ Welcome to the asterics-web wiki!
 
 This section is for documenting and sharing knowledge - informally.
 
-* link:logbook1[Logbook &num;1]
+* link:logbook1[Logbook #1]

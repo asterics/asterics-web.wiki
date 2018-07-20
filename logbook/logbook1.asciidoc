@@ -1,4 +1,4 @@
-= Logbook &num;1
+= Logbook #1
 
 
 == npm (and node.js)
@@ -68,7 +68,7 @@ One has only to include the script in a web page, say `index.html`:
 <html>
   <head></head>
   <body>
-    <script src=app.bundle.js"></script>
+    <script src="app.bundle.js"></script>
   </body>
 </html>
 ----
