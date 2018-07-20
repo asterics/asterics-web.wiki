@@ -434,6 +434,7 @@ The next steps are to
 Furthermore
 
 * include help section of _WebACS_
+* use ARIA tags and further accessibility technologies for improvement
 * integrate `vuex` to centralize data, like navigation items
 * specify and implement sidebar
 * integrate _WebACS_
