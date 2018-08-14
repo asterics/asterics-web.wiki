@@ -7,4 +7,4 @@ Welcome to the asterics-web wiki!
 
 This section is for documenting and sharing knowledge - informally.
 
-* link:Logbook_#1[Logbook #1]
+* link:Logbook-%231[Logbook #1]
