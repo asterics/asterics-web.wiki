@@ -2,5 +2,6 @@
 :toclevels: 2
 
 The roadmap contains development, specification, design and planning related documentation:
+
 * link:Personas[Personas] (users) identified for this application
 * link:Epics[Requirements] comprised of _epics_, _user stories_, classification and priorization

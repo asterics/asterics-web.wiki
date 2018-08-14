@@ -10,6 +10,7 @@
 == Journal
 
 This section is for documenting and sharing knowledge - informally.
+
 * link:Journal-%231[Journal #1] (2018/07)
 
 == Extension
