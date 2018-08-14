@@ -1,0 +1,25 @@
+:toc: 
+:toclevels: 2
+
+== Overview
+
+----
+.. provides an high-level view on the major componenets of AsTeRICS Web.
+----
+
+== Journal
+
+This section is for documenting and sharing knowledge - informally.
+* link:Journal-%231[Journal #1] (2018/07)
+
+== Extension
+
+----
+.. explains how to extend the functionality of AsTeRICS Web.
+----
+
+== Testing
+
+----
+.. documents relevant test cases and how to execute them.
+----

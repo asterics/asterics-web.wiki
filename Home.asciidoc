@@ -1,10 +1,11 @@
+:note-caption: :grey_exclamation:
+:toc: 
+:toclevels: 1
 
-= Welcome
+Welcome to the image:images/asterics-logo.png[width=25]sTeRICS Wiki.
 
-Welcome to the asterics-web wiki!
+== Contribute to Wiki!
 
-== Logbook
+GitHub converts different _markup_ formats to HTML, so you can choose between Markdown, RST, Textfile, Asciidoc and many other formats.
+Read more about GitHub's link:https://help.github.com/articles/about-github-wikis/[Wiki] and supported link:https://github.com/github/markup[markup formats]. For enthusiasts: a thorough documentation on asciidoctor can be found link:https://asciidoctor.org/docs/user-manual/[here].
 
-This section is for documenting and sharing knowledge - informally.
-
-* link:Logbook-%231[Logbook #1]
