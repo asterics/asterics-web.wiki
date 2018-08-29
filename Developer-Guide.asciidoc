@@ -13,6 +13,12 @@ This section is for documenting and sharing knowledge - informally.
 
 * link:Journal-%231[Journal #1] (2018/07)
 
+== Web Accessibility
+* https://www.w3.org/WAI/fundamentals/accessibility-intro/
+* https://www.w3.org/WAI/WCAG21/quickref/?versions=2.1&showtechniques=11%2C111
+* https://ds.gpii.net/learn/accessibility-masterlist
+* https://medium.com/@emilymears/getting-started-with-web-accessibility-2c7632c3a8bd[Vue and accessibility]
+
 == Extension
 
 ----
