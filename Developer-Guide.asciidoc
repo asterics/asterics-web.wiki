@@ -17,7 +17,7 @@ This section is for documenting and sharing knowledge - informally.
 * https://www.w3.org/WAI/fundamentals/accessibility-intro/
 * https://www.w3.org/WAI/WCAG21/quickref/?versions=2.1&showtechniques=11%2C111
 * https://ds.gpii.net/learn/accessibility-masterlist
-* https://medium.com/@emilymears/getting-started-with-web-accessibility-2c7632c3a8bd[Vue and accessibility]
+* https://medium.com/@emilymears/getting-started-with-web-accessibility-in-vue-17e2c4ea0842[Web accessibility in vue]
 
 == Extension
 
