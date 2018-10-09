@@ -53,8 +53,7 @@ a|
 |===
 | Picture & Name | Details | Goal
 
-a| image::images/personas/end_user/person_w_disabilities/portrait.jpg[width={persona_size}]
-Image Source: 2018 &copy;, Shutterstock
+a| NOTE: No picture
 
 .2+| ... hat Muskeldystrophie und sitzt seit der Kindheit in einem Rollstuhl.
 Kann Beine und Arme nicht bewegen. 
